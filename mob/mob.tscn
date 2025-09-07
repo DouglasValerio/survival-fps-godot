@@ -6,12 +6,20 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_6jlfs"]
 
 [node name="Mob" type="RigidBody3D"]
+collision_layer = 2
 gravity_scale = 0.0
 script = ExtResource("1_6jlfs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
 shape = SubResource("SphereShape3D_6jlfs")
 
 [node name="bat_model" parent="." instance=ExtResource("1_7b8ug")]
 unique_name_in_owner = true
+
+[node name="MobTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
