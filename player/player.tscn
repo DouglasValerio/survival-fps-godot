@@ -1,11 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dqn1bx1uo38bh"]
+[gd_scene load_steps=3 format=3 uid="uid://dqn1bx1uo38bh"]
+
+[ext_resource type="PackedScene" uid="uid://713x6kmarxsd" path="res://player/simple_gun/gun_model.glb" id="1_oul6g"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_kqu6x"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_kqu6x"]
-size = Vector3(0.1, 0.1, 1)
 
 [node name="CharacterBody3D" type="CharacterBody3D"]
 
@@ -16,11 +13,5 @@ shape = SubResource("CapsuleShape3D_kqu6x")
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.59607, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_kqu6x")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0140748, 1.4655, -0.323637)
-visible = false
-mesh = SubResource("BoxMesh_kqu6x")
+[node name="gun_model" parent="Camera3D" instance=ExtResource("1_oul6g")]
+transform = Transform3D(-0.428686, 0, 0.126446, 0, 0.446945, 0, -0.126446, 0, -0.428686, 0.793197, -0.317978, -0.883777)
