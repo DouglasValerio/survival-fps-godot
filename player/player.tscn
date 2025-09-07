@@ -28,6 +28,10 @@ script = SubResource("GDScript_rkbax")
 [node name="gun_model" parent="PlayerEyes" instance=ExtResource("1_oul6g")]
 transform = Transform3D(-0.428686, 0, 0.126446, 0, 0.446945, 0, -0.126446, 0, -0.428686, 0.793197, -0.317978, -0.883777)
 
+[node name="Marker3D" type="Marker3D" parent="PlayerEyes"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.871375, -0.321783, -1.12152)
+
 [node name="Reticle" type="TextureRect" parent="."]
 anchors_preset = 8
 anchor_left = 0.5
@@ -42,3 +46,8 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_g1dw6")
 expand_mode = 1
+
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.2
+one_shot = true

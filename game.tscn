@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://vx5al23wlk6s"]
+[gd_scene load_steps=6 format=3 uid="uid://vx5al23wlk6s"]
 
 [ext_resource type="PackedScene" uid="uid://dqn1bx1uo38bh" path="res://player/player.tscn" id="1_80nbo"]
 [ext_resource type="Material" uid="uid://40tp2dvnx8u1" path="res://platform.tres" id="1_feb5d"]
 [ext_resource type="Material" uid="uid://dngfe1wd4mjf8" path="res://bridge.tres" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://nuta8ombg5ya" path="res://mob/mob.tscn" id="4_fc0e3"]
 
 [sub_resource type="Environment" id="Environment_80nbo"]
 background_mode = 1
@@ -124,3 +125,6 @@ transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 26, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_80nbo")
+
+[node name="Mob" parent="." instance=ExtResource("4_fc0e3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 7, -24)
