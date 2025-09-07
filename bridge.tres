@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://dngfe1wd4mjf8"]
+
+[ext_resource type="Texture2D" uid="uid://dvotbgnmc0o06" path="res://level/checkboard.png" id="1_miuk6"]
+
+[resource]
+albedo_color = Color(0.570632, 0.485683, 0.0992758, 1)
+albedo_texture = ExtResource("1_miuk6")
+uv1_triplanar = true
