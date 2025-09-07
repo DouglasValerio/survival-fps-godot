@@ -21,5 +21,10 @@ func _physics_process(delta: float) -> void:
 	var direction = transform.basis * input_direction_3D
 	velocity.x = direction.x * SPEED
 	velocity.z = direction.z * SPEED
+	velocity.y -= 20.0 * delta
+	if Input.is_action_just_pressed("jump") and  is_on_floor():
+		velocity.y = SPEED * 2
+	elif Input.is_action_just_released("jump") and velocity.y > 0.0:
+		velocity.y = 0.0
 	move_and_slide()	
 	
