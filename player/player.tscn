@@ -1,17 +1,28 @@
-[gd_scene load_steps=3 format=3 uid="uid://dqn1bx1uo38bh"]
+[gd_scene load_steps=5 format=3 uid="uid://dqn1bx1uo38bh"]
 
 [ext_resource type="PackedScene" uid="uid://713x6kmarxsd" path="res://player/simple_gun/gun_model.glb" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://d3iuhp2bqr6c7" path="res://player/player.gd" id="1_rkbax"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
 
-[node name="CharacterBody3D" type="CharacterBody3D"]
+[sub_resource type="GDScript" id="GDScript_rkbax"]
+script/source = "extends Camera3D
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		rotation_degrees.x -= event.relative.y
+"
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_rkbax")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03295, 0)
 shape = SubResource("CapsuleShape3D_kqu6x")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="PlayerEyes" type="Camera3D" parent="."]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.59607, 0)
+script = SubResource("GDScript_rkbax")
 
-[node name="gun_model" parent="Camera3D" instance=ExtResource("1_oul6g")]
+[node name="gun_model" parent="PlayerEyes" instance=ExtResource("1_oul6g")]
 transform = Transform3D(-0.428686, 0, 0.126446, 0, 0.446945, 0, -0.126446, 0, -0.428686, 0.793197, -0.317978, -0.883777)
